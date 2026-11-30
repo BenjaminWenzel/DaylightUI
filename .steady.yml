@@ -1,0 +1,67 @@
+version: 1
+
+# Where specs and other artifacts are stored.
+artifactStore:
+  # Adapter that implements the store.
+  use: incubex
+  options:
+    # Address of the Incubex server.
+    url: https://ibx.neophir.dev
+    # Name of the environment variable that holds the API token, so no secret is stored here.
+    token:
+      env: IBX_TOKEN
+    # Key prefix of the project's items. Named here because origin is a fork, so the prefix can't be looked up from the origin URL.
+    prefix: DLUI
+    # Display name of the store.
+    name: DaylightUI
+
+# Where tickets are read and written; the same Incubex server serves both roles.
+ticketTracker:
+  # Adapter that implements the tracker.
+  use: incubex
+  options:
+    # Address of the Incubex server.
+    url: https://ibx.neophir.dev
+    # Name of the environment variable that holds the API token, so no secret is stored here.
+    token:
+      env: IBX_TOKEN
+    # Key prefix of the project's tickets.
+    prefix: DLUI
+    # Display name of the tracker.
+    name: DaylightUI
+
+# Behaviour switches of the workflow.
+settings:
+  # Whether commits and texts disclose AI assistance.
+  aiDisclosure: false
+  # Rewrite human-facing prose so it does not read as machine-generated.
+  humanizer: true
+  # Write prose in the author's own voice profile.
+  voice: true
+
+# Actions the agent may take on its own.
+allow:
+  # Create commits.
+  commit: true
+  # Push branches to the remote.
+  push: true
+  # Merge a finished branch into the default branch locally.
+  merge.local: true
+  # Open merge requests.
+  mr.create: true
+  # Edit the title and description of a merge request.
+  mr.edit: true
+  # Post comments on a merge request.
+  mr.comment: true
+  # Resolve review threads.
+  mr.resolve: true
+  # Rebase a merge request onto its target branch.
+  mr.rebase: true
+  # Retry failed pipeline jobs.
+  mr.retry: true
+  # Approve a merge request.
+  mr.approve: true
+  # Merge a merge request.
+  mr.merge: true
+  # Create and change tickets in the tracker.
+  ticket.write: true
